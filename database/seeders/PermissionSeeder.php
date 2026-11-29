@@ -25,6 +25,7 @@ class PermissionSeeder extends Seeder
             ['module_name' => 'Career', 'key' => 'career', 'admin' => true, 'staff' => false, 'user' => false],
             ['module_name' => 'Job Applications', 'key' => 'job-applications', 'admin' => true, 'staff' => false, 'user' => false],
             ['module_name' => 'Portfolio', 'key' => 'portfolio', 'admin' => true, 'staff' => false, 'user' => false],
+            ['module_name' => 'Portfolio', 'key' => 'client', 'admin' => true, 'staff' => false, 'user' => false],
         ];
 
         foreach ($modules as $module) {
