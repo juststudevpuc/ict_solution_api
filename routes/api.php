@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\PermissionController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\StaffController;
 use App\Http\Controllers\Api\PortfolioController;
+use App\Http\Controllers\Api\ClientController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +22,7 @@ Route::post("/login", [AuthController::class, "login"]);
 
 // Anyone can view products
 Route::get("/product", [ProductController::class, "index"]);
+Route::get('/clients', [ClientController::class, 'index']);
 
 // Route::prefix("careers")->group(function () {
 //     Route::get('/', [CareerController::class, 'adminIndex']);
@@ -83,6 +85,14 @@ Route::prefix("admin")->middleware(["auth:sanctum", "checkAdmin"])->group(functi
     Route::get('/sales-summary', [OrderController::class, 'getSale']);
 
     Route::post('/order/{id}/process-refund', [OrderController::class, 'processRefund']);
+
+    Route::prefix("clients")->group(function () {
+        Route::get('/', [ClientController::class, 'adminIndex']);
+        Route::post('/', [ClientController::class, 'store']);
+        Route::post('/{client}', [ClientController::class, 'update']); // POST + FormData for file uploads
+        Route::patch('/{client}/toggle', [ClientController::class, 'togglePublish']);
+        Route::delete('/{client}', [ClientController::class, 'destroy']);
+    });
 
     // Admin Products
     Route::prefix("product")->group(function () {
